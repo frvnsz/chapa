@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Super Multiplayer Shooter - Controller</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Connection Screen -->
+    <div id="connection-screen" class="screen active">
+        <div class="connection-container">
+            <div class="logo-container">
+                <h1>🎮 SUPER SHOOTER</h1>
+                <p class="subtitle">Phone Controller</p>
+            </div>
+            
+            <div class="connection-form">
+                <label for="server-ip">Enter TV IP Address:</label>
+                <input type="text" id="server-ip" placeholder="192.168.1.100" autocomplete="off">
+                <p class="hint">Find this on your TV screen</p>
+                
+                <label for="player-name">Your Name:</label>
+                <input type="text" id="player-name" placeholder="Player 1" maxlength="12" autocomplete="off">
+                
+                <button id="connect-btn" class="btn-primary">CONNECT</button>
+            </div>
+            
+            <div class="status-message" id="status-message"></div>
+        </div>
+    </div>
+
+    <!-- Waiting Screen -->
+    <div id="waiting-screen" class="screen">
+        <div class="waiting-container">
+            <div class="player-badge" id="player-badge">
+                <div class="player-number">P1</div>
+                <div class="player-name">Player Name</div>
+            </div>
+            
+            <div class="waiting-message">
+                <div class="spinner"></div>
+                <h2>Connected!</h2>
+                <p>Waiting for game to start...</p>
+            </div>
+            
+            <div class="connection-info">
+                <span class="status-indicator connected"></span>
+                <span>Connected to TV</span>
+            </div>
+            
+            <button id="disconnect-btn" class="btn-secondary">Disconnect</button>
+        </div>
+    </div>
+
+    <!-- Game Controller Screen -->
+    <div id="controller-screen" class="screen">
+        <!-- Game Status Bar -->
+        <div class="status-bar">
+            <div class="player-info">
+                <span class="player-indicator" id="player-indicator">P1</span>
+                <span class="player-name-display" id="player-name-display">Player</span>
+            </div>
+            <div class="health-ammo">
+                <span id="health-display">❤️ 100</span>
+                <span id="ammo-display">🔫 30</span>
+            </div>
+            <div class="connection-status">
+                <span class="ping" id="ping-display">15ms</span>
+                <span class="signal-indicator" id="signal">📶</span>
+            </div>
+        </div>
+
+        <!-- Main Control Area -->
+        <div class="controls-container">
+            <!-- Left Side - Movement -->
+            <div class="control-area left-area">
+                <div id="move-joystick" class="joystick-zone">
+                    <div class="joystick-label">MOVE</div>
+                </div>
+                <div class="action-buttons left-buttons">
+                    <button class="action-btn" id="grenade-btn">
+                        <span class="btn-icon">💣</span>
+                        <span class="btn-label">GRENADE</span>
+                    </button>
+                    <button class="action-btn" id="jump-btn">
+                        <span class="btn-icon">⬆️</span>
+                        <span class="btn-label">JUMP</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side - Shooting -->
+            <div class="control-area right-area">
+                <div id="aim-joystick" class="joystick-zone">
+                    <div class="joystick-label">AIM & SHOOT</div>
+                </div>
+                <div class="action-buttons right-buttons">
+                    <button class="action-btn" id="reload-btn">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-label">RELOAD</span>
+                    </button>
+                    <button class="action-btn" id="melee-btn">
+                        <span class="btn-icon">🗡️</span>
+                        <span class="btn-label">MELEE</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-btn" id="emote-btn">😎</button>
+            <button class="quick-btn" id="scoreboard-btn">📊</button>
+            <button class="quick-btn" id="menu-btn">☰</button>
+        </div>
+
+        <!-- Haptic Feedback Indicator -->
+        <div class="feedback-overlay" id="damage-feedback"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/nipplejs@0.9.0/dist/nipplejs.min.js"></script>
+    <script src="controller.js"></script>
+</body>
+</html>
